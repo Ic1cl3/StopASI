@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f9f2">
+  <title>StopASI</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --foreground: #ffffff;
+      --background: #f2f9f2;
+      --ink: #17174f;
+      --accent: #b33333;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      background: var(--background);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .site-layout {
+      display: grid;
+      grid-template-rows: minmax(0, 1fr);
+      gap: 8px;
+      width: min(94%, 1500px);
+      height: calc(100vh - 120px);
+      min-height: 440px;
+      margin: 20px auto 0;
+      padding: 8px;
+    }
+
+    .panels {
+      display: grid;
+      grid-template-columns: minmax(270px, 25.65%) minmax(0, 1fr);
+      gap: 8px;
+      min-height: 0;
+    }
+
+    .sidebar,
+    .content {
+      border: 4px solid var(--accent);
+      background: var(--foreground);
+    }
+
+    .sidebar {
+      overflow: auto;
+      padding: 8px 10px;
+      padding-left: 0px;
+    }
+
+    .link-list,
+    .link-list ul {
+      margin: 0;
+      padding-left: 1.25em;
+    }
+
+    .link-list ul {
+      padding-left: 1.35em;
+    }
+
+    .link-list > li::marker {
+      content: none;
+    }
+
+    .link-list > li > ul > li::marker {
+      content: "★ ";
+      color: var(--accent);
+    }
+
+    .link-list > li > ul > li > ul li::marker {
+      content: "▸ ";
+      color: var(--accent);
+    }
+
+    .link-list li {
+      padding-left: 2px;
+    }
+
+    .link-list a {
+      display: inline;
+      color: var(--ink);
+      line-height: 1.5;
+      text-decoration: none;
+    }
+
+    .link-list a:hover,
+    .link-list a:focus-visible {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .content {
+      min-width: 0;
+      min-height: 0;
+    }
+
+    iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: var(--foreground);
+    }
+
+    .footer {
+      display: flex;
+      align-items: center;
+      padding: 12px 32px;
+      line-height: 1.5;
+      width: min(94%, 1500px);
+      margin: 0 auto 20px;
+    }
+
+    @media (max-width: 700px) {
+      .site-layout {
+        grid-template-rows: auto;
+        height: auto;
+        min-height: 0;
+        margin: 12px auto 0;
+      }
+
+      .panels {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        max-height: 260px;
+      }
+
+      .content {
+        min-height: 60vh;
+      }
+
+      .footer {
+        min-height: 76px;
+        padding: 12px 20px;
+        color: #707070;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="site-layout">
+    <div class="panels">
+      <aside class="sidebar">
+        <nav aria-label="Main navigation">
+          <ul class="link-list">
+            <li>
+              <a href="content/stop-asi.html" target="content-frame" style="font-size: 25px;"><b>#StopASI</b></a>
+              <ul>
+                <li><a href="content/what-is-asi.html" target="content-frame">What is ASI?</a></li>
+                <li><a href="content/why-dangerous.html" target="content-frame">Why is it dangerous?</a></li>
+                <li>
+                  <a href="content/what-can-i-do.html" target="content-frame">What can I do?</a>
+                  <ul>
+                    <li>
+                      <a href="content/us-citizens.html" target="content-frame">US Citizens</a>
+                      <ul>
+                        <li><a href="content/regional.html" target="content-frame">Virginia, Texas, and California</a></li>
+                      </ul>
+                    </li>
+                    <li><a href="content/international.html" target="content-frame">International</a></li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <iframe
+          name="content-frame"
+          title="StopASI page content"
+          src="content/stop-asi.html">
+        </iframe>
+      </main>
+    </div>
+  </div>
+
+  <footer class="footer" style="color: #707070;"><br>Site by Nati M.Y.<br>(natnael.m.yohannes@gmail.com)</footer>
+</body>
+</html>
